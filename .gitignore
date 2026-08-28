@@ -1,0 +1,47 @@
+# Dependencies and package-manager state
+node_modules/
+.pnpm-store/
+
+# Build, test, and cache output
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Runtime data: keep only the curated demo case in Git
+data/*
+!data/README.md
+!data/cases/
+data/cases/*
+!data/cases/demo/
+!data/cases/demo/**
+
+# Local-only demo source artwork; runtime-ready assets remain tracked
+data/cases/demo/assets/tools/__pycache__/
+data/cases/demo/assets/角色/归档_v1/
+data/cases/demo/assets/角色/母版/
+data/cases/demo/assets/角色/预览/
+data/cases/demo/assets/证物/母版/
+data/cases/demo/assets/证物/预览/
+
+# Local LLM sessions and editor/OS metadata
+.dsh-sessions/
+.agents/
+.codex/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+
+# Temporary files
+*.tmp
+*.swp
+*~

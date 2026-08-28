@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="380" viewBox="0 0 700 380">
+  <rect width="700" height="380" fill="#fffdf5"/>
+  <text x="350" y="34" text-anchor="middle" fill="#1c1430" font-family="sans-serif" font-size="19" font-weight="bold">Figure 3 · Event study</text>
+  <line x1="80" y1="300" x2="640" y2="300" stroke="#1c1430" stroke-width="2"/>
+  <line x1="80" y1="300" x2="80" y2="40" stroke="#1c1430" stroke-width="2"/>
+  <text x="70" y="318" fill="#1c1430" font-family="sans-serif" font-size="12">pre</text>
+  <text x="620" y="318" fill="#1c1430" font-family="sans-serif" font-size="12">post</text>
+  <g fill="#3fa7ff">
+    <circle cx="160" cy="292" r="6"/><circle cx="220" cy="286" r="6"/><circle cx="280" cy="290" r="6"/>
+    <circle cx="340" cy="284" r="6"/><circle cx="400" cy="250" r="6"/><circle cx="460" cy="190" r="6"/>
+    <circle cx="520" cy="135" r="6"/><circle cx="580" cy="90" r="6"/>
+  </g>
+  <polyline points="160,292 220,286 280,290 340,284 400,250 460,190 520,135 580,90" fill="none" stroke="#1c6fc9" stroke-width="3"/>
+  <g stroke="#a6a0b8" stroke-width="2">
+    <line x1="160" y1="270" x2="160" y2="314"/><line x1="220" y1="264" x2="220" y2="308"/>
+    <line x1="280" y1="268" x2="280" y2="312"/><line x1="340" y1="262" x2="340" y2="306"/>
+    <line x1="400" y1="228" x2="400" y2="272"/><line x1="460" y1="168" x2="460" y2="212"/>
+    <line x1="520" y1="113" x2="520" y2="157"/><line x1="580" y1="68" x2="580" y2="112"/>
+  </g>
+  <line x1="80" y1="300" x2="640" y2="300" stroke="#ff5b6a" stroke-width="1" stroke-dasharray="6 4"/>
+  <text x="40" y="360" fill="#4a3d66" font-family="sans-serif" font-size="14">Source: Page 16, Figure 3 (placeholder figure) · coefficient = 0 before policy</text>
+</svg>

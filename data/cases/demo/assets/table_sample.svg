@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360">
+  <rect width="680" height="360" fill="#fffdf5"/>
+  <text x="340" y="38" text-anchor="middle" fill="#1c1430" font-family="sans-serif" font-size="20" font-weight="bold">Table 1 · Sample overview</text>
+  <rect x="40" y="60" width="600" height="48" fill="#e9e0ff"/>
+  <text x="60" y="91" fill="#1c1430" font-family="sans-serif" font-size="16">Period</text>
+  <text x="340" y="91" fill="#1c1430" font-family="sans-serif" font-size="16">2011 — 2020</text>
+  <rect x="40" y="110" width="600" height="48" fill="#f4f0ff"/>
+  <text x="60" y="141" fill="#1c1430" font-family="sans-serif" font-size="16">Unit</text>
+  <text x="340" y="141" fill="#1c1430" font-family="sans-serif" font-size="16">280 prefecture-level cities</text>
+  <rect x="40" y="160" width="600" height="48" fill="#e9e0ff"/>
+  <text x="60" y="191" fill="#1c1430" font-family="sans-serif" font-size="16">Observations</text>
+  <text x="340" y="191" fill="#1c1430" font-family="sans-serif" font-size="16">2,800 city-year</text>
+  <rect x="40" y="210" width="600" height="48" fill="#f4f0ff"/>
+  <text x="60" y="241" fill="#1c1430" font-family="sans-serif" font-size="16">Green innovation</text>
+  <text x="340" y="241" fill="#1c1430" font-family="sans-serif" font-size="16">ln(1 + green invention patents per 10,000 people)</text>
+  <text x="40" y="310" fill="#4a3d66" font-family="sans-serif" font-size="14">Source: Page 8, Table 1 (placeholder figure)</text>
+</svg>

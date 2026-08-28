@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+  <rect width="720" height="400" fill="#fffdf5"/>
+  <text x="360" y="36" text-anchor="middle" fill="#1c1430" font-family="sans-serif" font-size="19" font-weight="bold">Table 6 · Mechanism checks</text>
+  <rect x="40" y="58" width="640" height="46" fill="#e9e0ff"/>
+  <text x="60" y="87" fill="#1c1430" font-family="sans-serif" font-size="15">Talent agglomeration</text>
+  <text x="480" y="87" fill="#1c1430" font-family="sans-serif" font-size="15" font-weight="bold">0.087***</text>
+  <rect x="40" y="106" width="640" height="46" fill="#f4f0ff"/>
+  <text x="60" y="135" fill="#1c1430" font-family="sans-serif" font-size="15">Financing constraint</text>
+  <text x="480" y="135" fill="#1c1430" font-family="sans-serif" font-size="15">0.012 (n.s.)</text>
+  <rect x="40" y="154" width="640" height="46" fill="#e9e0ff"/>
+  <text x="60" y="183" fill="#1c1430" font-family="sans-serif" font-size="15">Green innovation outcome</text>
+  <text x="480" y="183" fill="#1c1430" font-family="sans-serif" font-size="15">ln(1 + green patents / 10k)</text>
+  <rect x="40" y="202" width="640" height="46" fill="#f4f0ff"/>
+  <text x="60" y="231" fill="#1c1430" font-family="sans-serif" font-size="15">City / Year FE</text>
+  <text x="480" y="231" fill="#1c1430" font-family="sans-serif" font-size="15">Yes / Yes</text>
+  <text x="40" y="294" fill="#1c1430" font-family="sans-serif" font-size="15">→ Supported channel: green-tech talent agglomeration</text>
+  <text x="40" y="326" fill="#1c1430" font-family="sans-serif" font-size="15">→ Financing constraint channel is not significant</text>
+  <text x="40" y="370" fill="#4a3d66" font-family="sans-serif" font-size="14">Source: Page 18, Table 6 (placeholder figure)</text>
+</svg>

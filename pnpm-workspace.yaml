@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+storeDir: .pnpm-store
+virtualStoreDir: node_modules/.pnpm
+nodeLinker: isolated
+allowBuilds:
+  esbuild: true

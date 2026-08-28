@@ -1,0 +1,1375 @@
+{
+  "schemaVersion": "1.0",
+  "metadata": {
+    "id": "demo",
+    "title": "绿色信号",
+    "paperTitle": "数字基础设施能否赋能城市绿色创新？——来自“宽带中国”试点的证据"
+  },
+  "rules": {
+    "credibility": 5
+  },
+  "characters": [
+    {
+      "id": "judge",
+      "name": "衡正",
+      "title": "审判长",
+      "role": "judge",
+      "side": "center",
+      "color": "#7c5cff",
+      "poses": [
+        "idle",
+        "talk",
+        "thinking",
+        "shocked"
+      ]
+    },
+    {
+      "id": "defense",
+      "name": "林澈",
+      "title": "辩护人",
+      "role": "defense",
+      "side": "left",
+      "color": "#3fa7ff",
+      "poses": [
+        "idle",
+        "talk",
+        "thinking",
+        "confident",
+        "shocked",
+        "desk_slam"
+      ]
+    },
+    {
+      "id": "prosecutor",
+      "name": "秦决",
+      "title": "检方",
+      "role": "prosecutor",
+      "side": "right",
+      "color": "#ff5b6a",
+      "poses": [
+        "idle",
+        "talk",
+        "thinking",
+        "confident",
+        "shocked",
+        "angry",
+        "desk_slam"
+      ]
+    },
+    {
+      "id": "researcher",
+      "name": "沈知行",
+      "title": "论文通讯作者",
+      "role": "researcher",
+      "side": "right",
+      "color": "#4ecdc4",
+      "poses": [
+        "idle",
+        "talk",
+        "thinking"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV_RQ",
+      "title": "论文标题与摘要",
+      "category": "claim",
+      "shortDescription": "论文研究“宽带中国”试点对城市绿色创新水平的影响。",
+      "detail": "论文的研究问题非常明确：以“宽带中国”试点代表数字基础设施建设，检验其能否提升城市绿色创新。被解释变量是城市绿色创新，而不是网络消费或电子商务。",
+      "quote": "本文以“宽带中国”试点为准自然实验，考察数字基础设施建设对城市绿色创新的影响。",
+      "sourceBlockIds": [
+        "BLK_ABS_1",
+        "BLK_ABS_2"
+      ],
+      "sourcePages": [
+        1
+      ],
+      "acquiredAtStage": "stage_rq"
+    },
+    {
+      "id": "EV_DEF",
+      "title": "核心变量：城市绿色创新",
+      "category": "definition",
+      "shortDescription": "城市绿色创新以每万人绿色发明专利申请量衡量，并加 1 取自然对数。",
+      "detail": "绿色创新不是绿色 GDP，也不是绿色实用新型总量。论文使用城市绿色发明专利申请量除以年末常住人口，得到每万人绿色发明专利申请量，再加 1 取对数，以缓解右偏问题。",
+      "quote": "本文以每万人绿色发明专利申请量（加 1 取自然对数）衡量城市绿色创新水平。",
+      "sourceBlockIds": [
+        "BLK_VAR_1"
+      ],
+      "sourcePages": [
+        9
+      ],
+      "acquiredAtStage": "stage_rq"
+    },
+    {
+      "id": "EV_SAMPLE",
+      "title": "样本与数据来源",
+      "category": "sample",
+      "shortDescription": "2011—2020 年、280 个地级及以上城市的面板数据。",
+      "detail": "样本为 2011—2020 年中国 280 个地级及以上城市，并非省级样本，也没有把城市加总为省份。专利数据来自国家知识产权局，城市特征数据来自《中国城市统计年鉴》及各省市统计公报。",
+      "quote": "本文构建了 2011—2020 年 280 个地级及以上城市的面板数据集。",
+      "sourceBlockIds": [
+        "BLK_DATA_1",
+        "BLK_DATA_2"
+      ],
+      "sourcePages": [
+        8,
+        9
+      ],
+      "asset": {
+        "type": "table",
+        "path": "/api/cases/demo/assets/table_sample.svg"
+      },
+      "acquiredAtStage": "stage_data"
+    },
+    {
+      "id": "EV_MODEL",
+      "title": "基准模型设定",
+      "category": "formula",
+      "shortDescription": "多期双重差分模型，同时包含城市固定效应与年份固定效应。",
+      "detail": "模型比较试点城市与非试点城市在政策前后绿色创新的变化，控制城市固定效应 α_i 和年份固定效应 γ_t，并加入城市特征控制变量 X_it。城市固定效应吸收城市间不随时间变化的差异。",
+      "quote": "Y_it = α + β · BroadbandChina_it + X_it′δ + α_i + γ_t + ε_it",
+      "sourceBlockIds": [
+        "BLK_METHOD_1"
+      ],
+      "sourcePages": [
+        11
+      ],
+      "asset": {
+        "type": "formula",
+        "latex": "Y_{it}=\\alpha+\\beta\\,\\mathrm{BroadbandChina}_{it}+X_{it}'\\delta+\\alpha_i+\\gamma_t+\\varepsilon_{it}"
+      },
+      "acquiredAtStage": "stage_method"
+    },
+    {
+      "id": "EV_BASE",
+      "title": "基准回归结果",
+      "category": "table",
+      "shortDescription": "试点变量系数为 0.183，在 1% 水平上显著。",
+      "detail": "在控制城市与年份双向固定效应及城市特征后，宽带中国试点使每万人绿色发明专利申请量提高约 18.3 个对数点，相当于约 20.1%（exp(0.183)-1）。标准误在城市层面聚类。",
+      "quote": "第(1)列：0.183*** (0.041)；第(2)—(4)列加入控制变量后系数保持在 0.171—0.196 之间，均在 1% 水平显著。",
+      "sourceBlockIds": [
+        "BLK_RESULT_1",
+        "BLK_RESULT_2"
+      ],
+      "sourcePages": [
+        14
+      ],
+      "asset": {
+        "type": "table",
+        "path": "/api/cases/demo/assets/table_baseline.svg"
+      },
+      "acquiredAtStage": "stage_result"
+    },
+    {
+      "id": "EV_PARALLEL",
+      "title": "平行趋势与安慰剂检验",
+      "category": "figure",
+      "shortDescription": "政策前估计系数不显著且接近零；随机化安慰剂检验通过。",
+      "detail": "事件研究图显示，政策实施前各期系数在 95% 置信区间内包含零，平行趋势成立；政策后系数由零附近逐步上升并显著为正。随机抽取伪处理组的安慰剂检验显示，真实系数位于分布最右侧。",
+      "quote": "Figure 3：政策前系数均不显著，政策后第 2 期起显著为正。",
+      "sourceBlockIds": [
+        "BLK_ROBUST_1"
+      ],
+      "sourcePages": [
+        16
+      ],
+      "asset": {
+        "type": "image",
+        "path": "/api/cases/demo/assets/figure_parallel.svg"
+      },
+      "acquiredAtStage": "stage_result"
+    },
+    {
+      "id": "EV_ROBUST",
+      "title": "稳健性检验",
+      "category": "result",
+      "shortDescription": "PSM-DID、剔除直辖市、滞后解释变量后，正向效应保持稳健。",
+      "detail": "论文报告了 PSM-DID、剔除直辖市样本、解释变量滞后一期、更换绿色创新度量等稳健性检验，试点效应方向与显著性均未发生实质变化。",
+      "quote": "Table 5：所有稳健性检验中 BroadbandChina 系数均在 5% 及以上水平显著为正。",
+      "sourceBlockIds": [
+        "BLK_ROBUST_2"
+      ],
+      "sourcePages": [
+        17
+      ],
+      "acquiredAtStage": "stage_result"
+    },
+    {
+      "id": "EV_MECH",
+      "title": "机制检验：绿色技术人才集聚",
+      "category": "table",
+      "shortDescription": "人才集聚渠道显著，融资约束渠道不显著。",
+      "detail": "机制检验显示，“宽带中国”试点显著提高城市绿色技术人才集聚水平，人才集聚又显著促进绿色创新；以利息支出占比度量的融资约束渠道在机制回归中不显著。因此论文支持的机制是绿色技术人才集聚，而不是企业融资约束。",
+      "quote": "Table 6：人才集聚指数系数 0.087***；融资约束渠道系数 0.012（不显著）。",
+      "sourceBlockIds": [
+        "BLK_MECH_1",
+        "BLK_MECH_2"
+      ],
+      "sourcePages": [
+        18
+      ],
+      "asset": {
+        "type": "table",
+        "path": "/api/cases/demo/assets/table_mechanism.svg"
+      },
+      "acquiredAtStage": "stage_mech"
+    },
+    {
+      "id": "EV_HETERO",
+      "title": "异质性分析",
+      "category": "result",
+      "shortDescription": "中西部城市与低创新基础城市的政策效应更强。",
+      "detail": "异质性分析表明，试点效应在中西部城市和初始绿色创新水平较低的城市更强，说明数字基础设施有助于缩小绿色创新的区域差距。",
+      "quote": "Table 7：中西部样本系数 0.214***，东部样本系数 0.151**。",
+      "sourceBlockIds": [
+        "BLK_HETERO_1"
+      ],
+      "sourcePages": [
+        19
+      ],
+      "acquiredAtStage": "stage_result"
+    },
+    {
+      "id": "EV_CONCL",
+      "title": "论文结论",
+      "category": "conclusion",
+      "shortDescription": "数字基础设施显著提升城市绿色创新，政策含义是弥合区域绿色创新差距。",
+      "detail": "论文结论认为：数字基础设施建设显著提升了城市绿色创新水平，其主要机制是绿色技术人才集聚。作者据此建议在中西部和低创新基础城市优先推进数字基础设施建设。",
+      "quote": "数字基础设施建设显著促进城市绿色创新，并通过绿色技术人才集聚渠道发挥作用。",
+      "sourceBlockIds": [
+        "BLK_CONCL_1"
+      ],
+      "sourcePages": [
+        21
+      ],
+      "acquiredAtStage": "stage_mech"
+    }
+  ],
+  "opening": {
+    "titleScreen": {
+      "caseNumber": "CASE 01",
+      "caseTitle": "绿色信号",
+      "trialDay": "Trial Day 1",
+      "courtName": "District Academic Court · 学术裁判庭"
+    },
+    "dialogue": [
+      {
+        "id": "OPN_01",
+        "speaker": "judge",
+        "text": "本庭今日审理的问题是——当一座城市接入更快的数字网络，它是否也变得更“绿”？",
+        "camera": "judge",
+        "pose": "talk"
+      },
+      {
+        "id": "OPN_02",
+        "speaker": "judge",
+        "text": "检方对论文《数字基础设施能否赋能城市绿色创新？——来自“宽带中国”试点的证据》的主要结论提出异议。辩护人，准备好了吗？",
+        "camera": "judge"
+      },
+      {
+        "id": "OPN_03",
+        "speaker": "defense",
+        "text": "准备就绪，审判长。辩方将用论文本身来回应一切质疑。",
+        "camera": "defense",
+        "pose": "confident"
+      },
+      {
+        "id": "OPN_04",
+        "speaker": "prosecutor",
+        "text": "庭上，我方将证明这篇论文的结论经不起推敲。",
+        "camera": "prosecution",
+        "pose": "confident"
+      },
+      {
+        "id": "OPN_05",
+        "speaker": "judge",
+        "text": "那么，审理开始。首先，请双方确认本案的研究对象。",
+        "camera": "judge"
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "stage_rq",
+      "title": "研究问题：论文究竟在讨论什么",
+      "learningGoal": "理解论文的研究对象与研究问题，区分绿色创新与网络消费。",
+      "narrative": [
+        {
+          "id": "STG1_N01",
+          "speaker": "defense",
+          "text": "审判长，这篇论文研究的问题非常明确：以“宽带中国”试点为代表的数字基础设施建设，能否提升城市绿色创新水平。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG1_N02",
+          "speaker": "judge",
+          "text": "绿色创新具体指什么？请用论文的定义说明。",
+          "camera": "judge",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG1_N03",
+          "speaker": "defense",
+          "text": "论文用城市每万人绿色发明专利申请量衡量绿色创新，并做对数化处理。",
+          "camera": "defense",
+          "pose": "talk",
+          "evidenceUnlock": "EV_DEF"
+        },
+        {
+          "id": "STG1_N04",
+          "speaker": "prosecutor",
+          "text": "哦？听起来论文研究的是数字娱乐产业对城市消费的影响。",
+          "camera": "prosecution",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG1_N05",
+          "speaker": "defense",
+          "text": "完全不是。论文标题与摘要写得很清楚：被解释变量是城市绿色创新。",
+          "camera": "defense",
+          "pose": "confident",
+          "evidenceUnlock": "EV_RQ"
+        },
+        {
+          "id": "STG1_N05A",
+          "speaker": "judge",
+          "text": "辩护人，请把论文的研究问题再完整陈述一次。",
+          "camera": "judge"
+        },
+        {
+          "id": "STG1_N05B",
+          "speaker": "defense",
+          "text": "研究问题是：数字基础设施建设能否提升城市绿色创新水平；被解释变量是城市每万人绿色发明专利申请量。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG1_N05C",
+          "speaker": "prosecutor",
+          "text": "即便如此，我方仍要检视论文的结论是否站得住。",
+          "camera": "prosecution"
+        },
+        {
+          "id": "STG1_N06",
+          "speaker": "judge",
+          "text": "检方，请明确你方的异议主张。",
+          "camera": "judge"
+        },
+        {
+          "id": "STG1_N07",
+          "speaker": "prosecutor",
+          "text": "我方认为，论文讨论的是宽带普及对居民网络消费的影响。请允许我展开论证。",
+          "camera": "prosecution",
+          "pose": "confident"
+        },
+        {
+          "id": "STG1_N08",
+          "speaker": "judge",
+          "text": "那么，进入检方论证。",
+          "camera": "judge"
+        }
+      ],
+      "testimony": {
+        "id": "testimony_rq",
+        "title": "检方论证 · 研究对象",
+        "loop": true,
+        "statements": [
+          {
+            "id": "STG1_S01",
+            "text": "这篇论文研究的是数字基础设施建设对城市居民网络消费的影响。",
+            "speaker": "prosecutor",
+            "order": 1,
+            "contradiction": {
+              "evidenceId": "EV_RQ",
+              "acceptedEvidenceIds": [
+                "EV_RQ"
+              ],
+              "explanation": "论文标题与摘要表明研究对象是城市绿色创新，而非网络消费。"
+            }
+          },
+          {
+            "id": "STG1_S02",
+            "text": "论文以城市为基本分析单位，使用的是城市层面数据。",
+            "speaker": "prosecutor",
+            "order": 2
+          },
+          {
+            "id": "STG1_S03",
+            "text": "作者从政策评估角度讨论宽带基础设施的经济效应。",
+            "speaker": "prosecutor",
+            "order": 3
+          },
+          {
+            "id": "STG1_S04",
+            "text": "检方将围绕论文与居民网络消费的关系展开论证。",
+            "speaker": "prosecutor",
+            "order": 4
+          }
+        ]
+      },
+      "resolution": {
+        "defenseExplanation": [
+          {
+            "id": "STG1_R01",
+            "speaker": "defense",
+            "text": "<red>异议！</red>检方完全替换了论文的研究对象。",
+            "camera": "defense",
+            "pose": "desk_slam",
+            "effect": "shake"
+          },
+          {
+            "id": "STG1_R02",
+            "speaker": "defense",
+            "text": "论文标题与摘要写得很清楚：被解释变量是城市绿色创新，而不是居民网络消费。",
+            "camera": "evidence",
+            "effect": "flash"
+          },
+          {
+            "id": "STG1_R03",
+            "speaker": "defense",
+            "text": "证言第一句把“城市绿色创新”替换成了“居民网络消费”，这与论文原文直接矛盾。"
+          }
+        ],
+        "prosecutorReaction": [
+          {
+            "id": "STG1_R04",
+            "speaker": "prosecutor",
+            "text": "唔……摘要确实写的是绿色创新。是我方误读了研究对象。",
+            "camera": "prosecution",
+            "pose": "shocked",
+            "effect": "shake"
+          }
+        ],
+        "judgeReaction": [
+          {
+            "id": "STG1_R05",
+            "speaker": "judge",
+            "text": "检方请围绕论文真实内容展开。研究对象的问题，本庭已经清楚了。",
+            "camera": "judge"
+          }
+        ],
+        "nextStageId": "stage_data"
+      }
+    },
+    {
+      "id": "stage_data",
+      "title": "数据与变量：城市样本从何而来",
+      "learningGoal": "记住样本期间、样本单位与绿色创新的度量方式。",
+      "narrative": [
+        {
+          "id": "STG2_N01",
+          "speaker": "defense",
+          "text": "接下来确认样本。论文构建了 2011—2020 年中国 280 个地级及以上城市的面板数据。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG2_N02",
+          "speaker": "judge",
+          "text": "数据来源是否可靠？",
+          "camera": "judge"
+        },
+        {
+          "id": "STG2_N03",
+          "speaker": "researcher",
+          "text": "专利数据来自国家知识产权局，城市特征来自《中国城市统计年鉴》和统计公报。",
+          "camera": "witness",
+          "pose": "talk"
+        },
+        {
+          "id": "STG2_N03A",
+          "speaker": "judge",
+          "text": "样本是否包含全国所有地级市？",
+          "camera": "judge"
+        },
+        {
+          "id": "STG2_N03B",
+          "speaker": "researcher",
+          "text": "在剔除数据严重缺失的城市后，保留了 280 个地级及以上城市。",
+          "camera": "witness",
+          "pose": "talk"
+        },
+        {
+          "id": "STG2_N03C",
+          "speaker": "defense",
+          "text": "也就是说，论文的识别变异来自城市层面，而不是省级层面。",
+          "camera": "defense"
+        },
+        {
+          "id": "STG2_N04",
+          "speaker": "defense",
+          "text": "这是样本与数据来源的说明。",
+          "camera": "defense",
+          "effect": "flash",
+          "evidenceUnlock": "EV_SAMPLE"
+        },
+        {
+          "id": "STG2_N05",
+          "speaker": "prosecutor",
+          "text": "城市样本？我方可否理解为把城市加总成省份之后再做分析？",
+          "camera": "prosecution",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG2_N06",
+          "speaker": "defense",
+          "text": "不是。城市是基本分析单位，论文从未进行省级加总。",
+          "camera": "defense"
+        },
+        {
+          "id": "STG2_N07",
+          "speaker": "judge",
+          "text": "请检方就样本问题提出论证。",
+          "camera": "judge"
+        }
+      ],
+      "testimony": {
+        "id": "testimony_data",
+        "title": "检方论证 · 样本与变量",
+        "loop": true,
+        "statements": [
+          {
+            "id": "STG2_S01",
+            "text": "论文样本覆盖 2011—2020 年，共 280 个地级及以上城市。",
+            "speaker": "prosecutor",
+            "order": 1
+          },
+          {
+            "id": "STG2_S02",
+            "text": "作者将城市样本加总为 31 个省级观测值进行分析。",
+            "speaker": "prosecutor",
+            "order": 2,
+            "contradiction": {
+              "evidenceId": "EV_SAMPLE",
+              "acceptedEvidenceIds": [
+                "EV_SAMPLE"
+              ],
+              "explanation": "论文样本单位为地级市，从未加总为省级观测值。"
+            }
+          },
+          {
+            "id": "STG2_S03",
+            "text": "绿色创新的代理变量是每万人绿色发明专利申请量，并做对数化处理。",
+            "speaker": "prosecutor",
+            "order": 3
+          },
+          {
+            "id": "STG2_S04",
+            "text": "检方据此认为，省级加总并不影响对论文结论的判断。",
+            "speaker": "prosecutor",
+            "order": 4
+          }
+        ]
+      },
+      "resolution": {
+        "defenseExplanation": [
+          {
+            "id": "STG2_R01",
+            "speaker": "defense",
+            "text": "<red>异议！</red>证言第二句把分析单位从城市换成了省份。",
+            "camera": "defense",
+            "pose": "desk_slam",
+            "effect": "shake"
+          },
+          {
+            "id": "STG2_R02",
+            "speaker": "defense",
+            "text": "样本与数据来源显示：论文使用的是 280 个地级及以上城市的面板数据，不存在省级加总。",
+            "camera": "evidence",
+            "effect": "flash"
+          },
+          {
+            "id": "STG2_R03",
+            "speaker": "defense",
+            "text": "如果加总为 31 个省份，样本量和识别变异都会被彻底改变。"
+          }
+        ],
+        "prosecutorReaction": [
+          {
+            "id": "STG2_R04",
+            "speaker": "prosecutor",
+            "text": "是我方把样本层级弄错了。",
+            "camera": "prosecution",
+            "pose": "shocked"
+          }
+        ],
+        "judgeReaction": [
+          {
+            "id": "STG2_R05",
+            "speaker": "judge",
+            "text": "样本期间与样本单位已确认。请双方进入识别策略的审理。",
+            "camera": "judge"
+          }
+        ],
+        "nextStageId": "stage_method"
+      }
+    },
+    {
+      "id": "stage_method",
+      "title": "识别策略：固定效应究竟控制了没有",
+      "learningGoal": "理解多期双重差分与城市、年份双向固定效应的作用。",
+      "narrative": [
+        {
+          "id": "STG3_N01",
+          "speaker": "judge",
+          "text": "试点城市并非随机产生。论文如何处理选择偏差？",
+          "camera": "judge",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG3_N02",
+          "speaker": "defense",
+          "text": "论文使用多期双重差分：以 2014、2015、2016 年分批进入试点的城市为处理组，其余城市为对照组。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG3_N02A",
+          "speaker": "prosecutor",
+          "text": "处理组和对照组在选择上仍可能有系统差异。",
+          "camera": "prosecution"
+        },
+        {
+          "id": "STG3_N02B",
+          "speaker": "defense",
+          "text": "因此需要固定效应与协变量共同控制这些差异。",
+          "camera": "defense"
+        },
+        {
+          "id": "STG3_N02C",
+          "speaker": "judge",
+          "text": "固定效应在模型中起什么作用？",
+          "camera": "judge",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG3_N03",
+          "speaker": "prosecutor",
+          "text": "即便如此，城市之间固有的差异仍然可能污染估计。",
+          "camera": "prosecution"
+        },
+        {
+          "id": "STG3_N04",
+          "speaker": "defense",
+          "text": "所以模型同时包含城市固定效应和年份固定效应，还加入了一系列城市特征控制变量。",
+          "camera": "defense",
+          "pose": "confident",
+          "evidenceUnlock": "EV_MODEL"
+        },
+        {
+          "id": "STG3_N04A",
+          "speaker": "defense",
+          "text": "控制变量包括经济发展水平、产业结构、财政科技支出等城市特征。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG3_N05",
+          "speaker": "defense",
+          "text": "城市固定效应吸收城市间不随时间变化的差异，年份固定效应吸收共同的时间冲击。",
+          "camera": "defense"
+        },
+        {
+          "id": "STG3_N06",
+          "speaker": "judge",
+          "text": "请检方就模型设定提出论证。",
+          "camera": "judge"
+        }
+      ],
+      "testimony": {
+        "id": "testimony_method",
+        "title": "检方论证 · 识别策略",
+        "loop": true,
+        "statements": [
+          {
+            "id": "STG3_S01",
+            "text": "作者使用多期双重差分识别“宽带中国”试点的因果效应。",
+            "speaker": "prosecutor",
+            "order": 1
+          },
+          {
+            "id": "STG3_S02",
+            "text": "处理组城市进入试点的年份是 2014、2015 或 2016 年。",
+            "speaker": "prosecutor",
+            "order": 2
+          },
+          {
+            "id": "STG3_S03",
+            "text": "模型只控制年份固定效应，没有控制城市固定效应。",
+            "speaker": "prosecutor",
+            "order": 3,
+            "contradiction": {
+              "evidenceId": "EV_MODEL",
+              "acceptedEvidenceIds": [
+                "EV_MODEL"
+              ],
+              "explanation": "基准模型同时包含城市固定效应与年份固定效应。"
+            }
+          },
+          {
+            "id": "STG3_S04",
+            "text": "因此，城市间不随时间变化的差异会进入误差项，威胁因果识别。",
+            "speaker": "prosecutor",
+            "order": 4
+          }
+        ]
+      },
+      "resolution": {
+        "defenseExplanation": [
+          {
+            "id": "STG3_R01",
+            "speaker": "defense",
+            "text": "<red>异议！</red>证言第三句与基准模型设定直接矛盾。",
+            "camera": "defense",
+            "pose": "desk_slam",
+            "effect": "shake"
+          },
+          {
+            "id": "STG3_R02",
+            "speaker": "defense",
+            "text": "基准模型明确包含城市固定效应 α_i 与年份固定效应 γ_t。",
+            "camera": "evidence",
+            "effect": "flash"
+          },
+          {
+            "id": "STG3_R03",
+            "speaker": "defense",
+            "text": "城市间不随时间变化的差异已被城市固定效应吸收，检方的担忧并不成立。"
+          }
+        ],
+        "prosecutorReaction": [
+          {
+            "id": "STG3_R04",
+            "speaker": "prosecutor",
+            "text": "双向固定效应……是我方遗漏了模型设定。",
+            "camera": "prosecution",
+            "pose": "shocked"
+          }
+        ],
+        "judgeReaction": [
+          {
+            "id": "STG3_R05",
+            "speaker": "judge",
+            "text": "模型设定已经清楚。接下来审理论文的核心结果。",
+            "camera": "judge"
+          }
+        ],
+        "nextStageId": "stage_result"
+      }
+    },
+    {
+      "id": "stage_result",
+      "title": "核心结果：正向效应是否可信",
+      "learningGoal": "读取基准回归系数，并理解平行趋势与安慰剂检验如何支持因果推断。",
+      "narrative": [
+        {
+          "id": "STG4_N01",
+          "speaker": "defense",
+          "text": "基准结果显示：成为“宽带中国”试点城市后，每万人绿色发明专利申请量显著上升。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG4_N02",
+          "speaker": "defense",
+          "text": "试点变量系数为 0.183，在 1% 水平上显著，相当于绿色创新水平提高约 20%。",
+          "camera": "defense",
+          "pose": "confident",
+          "effect": "flash",
+          "evidenceUnlock": "EV_BASE"
+        },
+        {
+          "id": "STG4_N02A",
+          "speaker": "judge",
+          "text": "系数 0.183 的统计推断是否可靠？",
+          "camera": "judge"
+        },
+        {
+          "id": "STG4_N02B",
+          "speaker": "defense",
+          "text": "标准误在城市层面聚类，以允许同一城市内部各年份之间的相关性。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG4_N02C",
+          "speaker": "prosecutor",
+          "text": "聚类标准误仍然可能低估不确定性。",
+          "camera": "prosecution",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG4_N03",
+          "speaker": "prosecutor",
+          "text": "也许处理组城市本来就有更强的绿色创新趋势。",
+          "camera": "prosecution",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG4_N04",
+          "speaker": "defense",
+          "text": "论文报告了事件研究图：政策前各期系数不显著且接近零，平行趋势成立；政策后系数才显著上升。",
+          "camera": "defense",
+          "evidenceUnlock": "EV_PARALLEL"
+        },
+        {
+          "id": "STG4_N05",
+          "speaker": "defense",
+          "text": "论文还做了随机化安慰剂检验，真实系数位于伪系数分布的最右侧。",
+          "camera": "defense",
+          "effect": "flash",
+          "evidenceUnlock": "EV_ROBUST"
+        },
+        {
+          "id": "STG4_N05A",
+          "speaker": "defense",
+          "text": "异质性分析还显示，中西部城市的政策效应更强。",
+          "camera": "defense",
+          "evidenceUnlock": "EV_HETERO"
+        },
+        {
+          "id": "STG4_N06",
+          "speaker": "prosecutor",
+          "text": "即便如此，也难说这不是偶然。",
+          "camera": "prosecution"
+        },
+        {
+          "id": "STG4_N07",
+          "speaker": "judge",
+          "text": "请检方就核心结果提出论证。",
+          "camera": "judge"
+        }
+      ],
+      "testimony": {
+        "id": "testimony_result",
+        "title": "检方论证 · 核心结果",
+        "loop": true,
+        "statements": [
+          {
+            "id": "STG4_S01",
+            "text": "基准回归中，试点变量的系数为正，且在 1% 水平上显著。",
+            "speaker": "prosecutor",
+            "order": 1
+          },
+          {
+            "id": "STG4_S02",
+            "text": "系数 0.183 表示绿色创新水平约提高 20%。",
+            "speaker": "prosecutor",
+            "order": 2
+          },
+          {
+            "id": "STG4_S03",
+            "text": "但论文的平行趋势检验没有通过。",
+            "speaker": "prosecutor",
+            "order": 3,
+            "contradiction": {
+              "evidenceId": "EV_PARALLEL",
+              "acceptedEvidenceIds": [
+                "EV_PARALLEL"
+              ],
+              "explanation": "事件研究图显示政策前系数不显著且接近零，平行趋势成立。"
+            }
+          },
+          {
+            "id": "STG4_S04",
+            "text": "因此，基准结果不足以作为政策有效的证据。",
+            "speaker": "prosecutor",
+            "order": 4
+          }
+        ]
+      },
+      "resolution": {
+        "defenseExplanation": [
+          {
+            "id": "STG4_R01",
+            "speaker": "defense",
+            "text": "<red>异议！</red>证言第三句与论文报告的事实相反。",
+            "camera": "defense",
+            "pose": "desk_slam",
+            "effect": "shake"
+          },
+          {
+            "id": "STG4_R02",
+            "speaker": "defense",
+            "text": "事件研究图显示：政策实施前各期系数均不显著，平行趋势检验通过。",
+            "camera": "evidence",
+            "effect": "flash"
+          },
+          {
+            "id": "STG4_R03",
+            "speaker": "defense",
+            "text": "政策后系数从零附近逐步上升并显著为正，这恰恰支持了基准结果。"
+          }
+        ],
+        "prosecutorReaction": [
+          {
+            "id": "STG4_R04",
+            "speaker": "prosecutor",
+            "text": "平行趋势……确实通过了。",
+            "camera": "prosecution",
+            "pose": "shocked"
+          }
+        ],
+        "judgeReaction": [
+          {
+            "id": "STG4_R05",
+            "speaker": "judge",
+            "text": "核心结果的识别基础可以成立。最后，请双方审理作用机制。",
+            "camera": "judge"
+          }
+        ],
+        "nextStageId": "stage_mech"
+      }
+    },
+    {
+      "id": "stage_mech",
+      "title": "作用机制：先威慑，再指出真正的矛盾",
+      "learningGoal": "理解机制检验的结论：绿色技术人才集聚是主要渠道，融资约束渠道不显著。",
+      "narrative": [
+        {
+          "id": "STG5_N01",
+          "speaker": "judge",
+          "text": "政策通过什么机制提升绿色创新？",
+          "camera": "judge",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG5_N02",
+          "speaker": "defense",
+          "text": "论文讨论了两条渠道：绿色技术人才集聚与企业融资约束。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG5_N02A",
+          "speaker": "judge",
+          "text": "两条渠道的理论含义是什么？",
+          "camera": "judge"
+        },
+        {
+          "id": "STG5_N02B",
+          "speaker": "defense",
+          "text": "人才集聚增强绿色研发能力；融资约束缓解则可能扩大研发投入。",
+          "camera": "defense",
+          "pose": "talk"
+        },
+        {
+          "id": "STG5_N02C",
+          "speaker": "prosecutor",
+          "text": "理论渠道可以很多，但实证证据未必充分。",
+          "camera": "prosecution",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG5_N02D",
+          "speaker": "defense",
+          "text": "所以论文报告了正式的机制检验。",
+          "camera": "defense"
+        },
+        {
+          "id": "STG5_N03",
+          "speaker": "defense",
+          "text": "机制检验表显示：人才集聚渠道显著，融资约束渠道不显著。",
+          "camera": "defense",
+          "pose": "confident",
+          "effect": "flash",
+          "evidenceUnlock": "EV_MECH"
+        },
+        {
+          "id": "STG5_N04",
+          "speaker": "defense",
+          "text": "论文结论也由此而来：数字基础设施通过吸引绿色技术人才，推动城市绿色创新。",
+          "camera": "defense",
+          "evidenceUnlock": "EV_CONCL"
+        },
+        {
+          "id": "STG5_N05",
+          "speaker": "prosecutor",
+          "text": "机制证据恐怕没有辩方说得那么重要。",
+          "camera": "prosecution",
+          "pose": "thinking"
+        },
+        {
+          "id": "STG5_N06",
+          "speaker": "judge",
+          "text": "请检方提出论证。",
+          "camera": "judge"
+        }
+      ],
+      "testimony": {
+        "id": "testimony_mech",
+        "title": "检方论证 · 作用机制",
+        "loop": true,
+        "statements": [
+          {
+            "id": "STG5_S01",
+            "text": "论文在理论部分讨论了几种可能的影响机制。",
+            "speaker": "prosecutor",
+            "order": 1
+          },
+          {
+            "id": "STG5_S02",
+            "text": "就机制而言，作者没有给出值得注意的证据。",
+            "speaker": "prosecutor",
+            "order": 2,
+            "press": {
+              "dialogue": [
+                {
+                  "id": "STG5_P01",
+                  "speaker": "defense",
+                  "text": "<yellow>等等！</yellow>“没有给出值得注意的证据”——请你具体说明。",
+                  "camera": "defense",
+                  "pose": "confident"
+                },
+                {
+                  "id": "STG5_P02",
+                  "speaker": "prosecutor",
+                  "text": "作者最多讨论了融资约束渠道，没有提供任何计量证据。",
+                  "camera": "prosecution"
+                },
+                {
+                  "id": "STG5_P03",
+                  "speaker": "defense",
+                  "text": "你确定作者没有检验“绿色技术人才集聚”这一渠道？",
+                  "camera": "defense",
+                  "pose": "thinking"
+                },
+                {
+                  "id": "STG5_P04",
+                  "speaker": "prosecutor",
+                  "text": "当然。论文从未报告过相关结果。若一定要说，唯一得到检验并被支持的是企业融资约束。",
+                  "camera": "prosecution",
+                  "pose": "confident"
+                },
+                {
+                  "id": "STG5_P05",
+                  "speaker": "judge",
+                  "text": "请将检方的补充意见加入证言。",
+                  "camera": "judge"
+                }
+              ],
+              "effect": {
+                "type": "append_statement",
+                "insertAfter": "STG5_S02",
+                "statement": {
+                  "id": "STG5_S02A",
+                  "text": "论文唯一经过计量检验并支持的机制是企业融资约束；绿色技术人才集聚没有得到证据支持。",
+                  "speaker": "prosecutor",
+                  "order": 2.5,
+                  "contradiction": {
+                    "evidenceId": "EV_MECH",
+                    "acceptedEvidenceIds": [
+                      "EV_MECH"
+                    ],
+                    "explanation": "机制检验表显示人才集聚渠道显著，融资约束渠道不显著，证言把两条渠道的结论完全颠倒了。"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "STG5_S03",
+            "text": "因此，本案不需要讨论机制检验的细节。",
+            "speaker": "prosecutor",
+            "order": 3
+          }
+        ]
+      },
+      "resolution": {
+        "defenseExplanation": [
+          {
+            "id": "STG5_R01",
+            "speaker": "defense",
+            "text": "<red>异议！</red>检方把机制检验的结论完全说反了。",
+            "camera": "defense",
+            "pose": "desk_slam",
+            "effect": "shake"
+          },
+          {
+            "id": "STG5_R02",
+            "speaker": "defense",
+            "text": "机制检验表显示：绿色技术人才集聚渠道的系数显著为正，而企业融资约束渠道并不显著。",
+            "camera": "evidence",
+            "effect": "flash"
+          },
+          {
+            "id": "STG5_R03",
+            "speaker": "defense",
+            "text": "因此论文真正支持的机制是——数字基础设施吸引绿色技术人才，进而提升城市绿色创新。"
+          }
+        ],
+        "prosecutorReaction": [
+          {
+            "id": "STG5_R04",
+            "speaker": "prosecutor",
+            "text": "人才集聚……显著；融资约束……不显著。是我方颠倒了结论。",
+            "camera": "prosecution",
+            "pose": "shocked",
+            "effect": "shake"
+          }
+        ],
+        "judgeReaction": [
+          {
+            "id": "STG5_R05",
+            "speaker": "judge",
+            "text": "机制问题已经清楚。本庭现在可以作出判断。",
+            "camera": "judge"
+          }
+        ]
+      }
+    }
+  ],
+  "ending": {
+    "dialogue": [
+      {
+        "id": "END_01",
+        "speaker": "judge",
+        "text": "本庭认为，检方对论文主要结论的质疑均无法成立。",
+        "camera": "judge"
+      },
+      {
+        "id": "END_02",
+        "speaker": "judge",
+        "text": "论文以 2011—2020 年 280 个地级市为样本，使用双向固定效应的多期双重差分模型，发现数字基础设施显著提升了城市绿色创新。",
+        "camera": "judge"
+      },
+      {
+        "id": "END_03",
+        "speaker": "defense",
+        "text": "而这一切，都是论文自己提供的证据。我们只是把它们放回了正确的位置。",
+        "camera": "defense",
+        "pose": "confident"
+      },
+      {
+        "id": "END_04",
+        "speaker": "prosecutor",
+        "text": "……不得不承认，这篇论文比我想象的更扎实。",
+        "camera": "prosecution",
+        "pose": "thinking"
+      }
+    ],
+    "summary": {
+      "researchQuestion": "数字基础设施建设能否提升城市绿色创新水平？",
+      "theoryMechanism": "数字基础设施通过吸引绿色技术人才集聚，增强城市绿色研发能力；融资约束渠道未获证据支持。",
+      "method": "以“宽带中国”试点为准自然实验，使用 2011—2020 年 280 个地级市面板数据和多期双重差分模型，控制城市与年份双向固定效应。",
+      "coreResults": "试点使每万人绿色发明专利申请量提高 0.183 个对数点（约 20%），在 1% 水平显著；平行趋势、安慰剂与多种稳健性检验均通过。",
+      "conclusion": "数字基础设施显著促进城市绿色创新，且在中西部和低创新基础城市效应更强。"
+    }
+  },
+  "wrongPresent": {
+    "penalty": 1,
+    "dialogue": [
+      {
+        "id": "WRONG_01",
+        "speaker": "defense",
+        "text": "这份证物说明……",
+        "camera": "defense",
+        "pose": "thinking"
+      },
+      {
+        "id": "WRONG_02",
+        "speaker": "prosecutor",
+        "text": "恐怕它与你刚才指出的问题毫无关系。",
+        "camera": "prosecution",
+        "pose": "confident"
+      },
+      {
+        "id": "WRONG_03",
+        "speaker": "judge",
+        "text": "辩护人，请重新审视当前证言与证物之间的对应关系。",
+        "camera": "judge"
+      }
+    ]
+  },
+  "gameOver": {
+    "dialogue": [
+      {
+        "id": "OVER_01",
+        "speaker": "judge",
+        "text": "辩护人的信誉已经无法维持本次质证。",
+        "camera": "judge"
+      },
+      {
+        "id": "OVER_02",
+        "speaker": "judge",
+        "text": "本庭允许你整理证物后，从当前质证重新开始。",
+        "camera": "judge"
+      }
+    ]
+  },
+  "sourceIndex": {
+    "BLK_ABS_1": {
+      "blockId": "BLK_ABS_1",
+      "page": 1,
+      "type": "paragraph",
+      "excerpt": "本文以“宽带中国”试点为准自然实验，考察数字基础设施建设对城市绿色创新的影响。"
+    },
+    "BLK_ABS_2": {
+      "blockId": "BLK_ABS_2",
+      "page": 1,
+      "type": "paragraph",
+      "excerpt": "研究发现：数字基础设施显著提升了城市绿色创新水平，该效应在中西部城市更强。"
+    },
+    "BLK_VAR_1": {
+      "blockId": "BLK_VAR_1",
+      "page": 9,
+      "type": "paragraph",
+      "excerpt": "本文以每万人绿色发明专利申请量（加 1 取自然对数）衡量城市绿色创新水平。"
+    },
+    "BLK_DATA_1": {
+      "blockId": "BLK_DATA_1",
+      "page": 8,
+      "type": "paragraph",
+      "excerpt": "本文构建了 2011—2020 年 280 个地级及以上城市的面板数据集。"
+    },
+    "BLK_DATA_2": {
+      "blockId": "BLK_DATA_2",
+      "page": 9,
+      "type": "table",
+      "excerpt": "Table 1：主要变量定义与描述性统计；样本观测值 2800 个。"
+    },
+    "BLK_METHOD_1": {
+      "blockId": "BLK_METHOD_1",
+      "page": 11,
+      "type": "equation",
+      "excerpt": "Y_it = α + β · BroadbandChina_it + X_it′δ + α_i + γ_t + ε_it"
+    },
+    "BLK_RESULT_1": {
+      "blockId": "BLK_RESULT_1",
+      "page": 14,
+      "type": "table",
+      "excerpt": "Table 3：基准回归结果，BroadbandChina 系数 0.183***，标准误 0.041。"
+    },
+    "BLK_RESULT_2": {
+      "blockId": "BLK_RESULT_2",
+      "page": 14,
+      "type": "paragraph",
+      "excerpt": "试点变量系数在加入控制变量后保持在 0.171—0.196 之间，均在 1% 水平显著。"
+    },
+    "BLK_ROBUST_1": {
+      "blockId": "BLK_ROBUST_1",
+      "page": 16,
+      "type": "figure",
+      "excerpt": "Figure 3：事件研究图显示政策前系数不显著，政策后显著为正。"
+    },
+    "BLK_ROBUST_2": {
+      "blockId": "BLK_ROBUST_2",
+      "page": 17,
+      "type": "table",
+      "excerpt": "Table 5：PSM-DID、剔除直辖市等稳健性检验系数均显著为正。"
+    },
+    "BLK_MECH_1": {
+      "blockId": "BLK_MECH_1",
+      "page": 18,
+      "type": "table",
+      "excerpt": "Table 6：绿色技术人才集聚渠道系数 0.087***；融资约束渠道系数 0.012（不显著）。"
+    },
+    "BLK_MECH_2": {
+      "blockId": "BLK_MECH_2",
+      "page": 18,
+      "type": "paragraph",
+      "excerpt": "机制检验表明，数字基础设施主要通过绿色技术人才集聚促进城市绿色创新。"
+    },
+    "BLK_HETERO_1": {
+      "blockId": "BLK_HETERO_1",
+      "page": 19,
+      "type": "table",
+      "excerpt": "Table 7：中西部样本系数 0.214***，东部样本系数 0.151**。"
+    },
+    "BLK_CONCL_1": {
+      "blockId": "BLK_CONCL_1",
+      "page": 21,
+      "type": "paragraph",
+      "excerpt": "数字基础设施建设显著促进城市绿色创新，并通过绿色技术人才集聚渠道发挥作用。"
+    }
+  },
+  "assets": {
+    "portraits": {
+      "defense.normal": "/api/cases/demo/assets/角色/差分/律师/律师_常态.png",
+      "defense.flustered": "/api/cases/demo/assets/角色/差分/律师/律师_慌张.png",
+      "defense.thinking": "/api/cases/demo/assets/角色/差分/律师/律师_思考.png",
+      "defense.objection": "/api/cases/demo/assets/角色/差分/律师/律师_反驳.png",
+      "defense.attack": "/api/cases/demo/assets/角色/差分/律师/律师_进攻.png",
+      "defense.shocked": "/api/cases/demo/assets/角色/差分/律师/律师_震惊.png",
+      "defense": "/api/cases/demo/assets/角色/差分/律师/律师_常态.png",
+      "prosecutor.normal": "/api/cases/demo/assets/角色/差分/检察官/检察官_常态.png",
+      "prosecutor.flustered": "/api/cases/demo/assets/角色/差分/检察官/检察官_慌张.png",
+      "prosecutor.thinking": "/api/cases/demo/assets/角色/差分/检察官/检察官_思考.png",
+      "prosecutor.objection": "/api/cases/demo/assets/角色/差分/检察官/检察官_反驳.png",
+      "prosecutor.attack": "/api/cases/demo/assets/角色/差分/检察官/检察官_进攻.png",
+      "prosecutor.shocked": "/api/cases/demo/assets/角色/差分/检察官/检察官_震惊.png",
+      "prosecutor": "/api/cases/demo/assets/角色/差分/检察官/检察官_常态.png",
+      "judge.normal": "/api/cases/demo/assets/角色/差分/法官/法官_常态.png",
+      "judge.flustered": "/api/cases/demo/assets/角色/差分/法官/法官_慌张.png",
+      "judge.thinking": "/api/cases/demo/assets/角色/差分/法官/法官_思考.png",
+      "judge.objection": "/api/cases/demo/assets/角色/差分/法官/法官_反驳.png",
+      "judge.attack": "/api/cases/demo/assets/角色/差分/法官/法官_进攻.png",
+      "judge.shocked": "/api/cases/demo/assets/角色/差分/法官/法官_震惊.png",
+      "judge": "/api/cases/demo/assets/角色/差分/法官/法官_常态.png",
+      "researcher": "/api/cases/demo/assets/placeholder_researcher.svg"
+    },
+    "backgrounds": {
+      "defense": "/api/cases/demo/assets/场景/辩护席.png",
+      "prosecution": "/api/cases/demo/assets/场景/原告席.png",
+      "prosecutor": "/api/cases/demo/assets/场景/原告席.png",
+      "judge": "/api/cases/demo/assets/场景/裁判席.png",
+      "witness": "/api/cases/demo/assets/场景/观众席.png",
+      "overview": "/api/cases/demo/assets/场景/观众席.png",
+      "courtroom": "/api/cases/demo/assets/场景/辩护席.png"
+    },
+    "sfx": {},
+    "defaultEvidenceImage": {
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "categoryMap": {
+        "claim": "paper",
+        "definition": "paper",
+        "formula": "formula",
+        "method": "file",
+        "sample": "table",
+        "result": "table",
+        "figure": "figure",
+        "table": "table",
+        "conclusion": "paper",
+        "unknown": "archive"
+      },
+      "defaults": {
+        "archive": {
+          "detail": "/api/cases/demo/assets/证物/默认/档案袋_默认.png",
+          "card": "/api/cases/demo/assets/证物/默认/档案袋_默认_512.png",
+          "thumbnail": "/api/cases/demo/assets/证物/默认/档案袋_默认_256.png"
+        },
+        "file": {
+          "detail": "/api/cases/demo/assets/证物/默认/文件夹_默认.png",
+          "card": "/api/cases/demo/assets/证物/默认/文件夹_默认_512.png",
+          "thumbnail": "/api/cases/demo/assets/证物/默认/文件夹_默认_256.png"
+        },
+        "paper": {
+          "detail": "/api/cases/demo/assets/证物/默认/论文_默认.png",
+          "card": "/api/cases/demo/assets/证物/默认/论文_默认_512.png",
+          "thumbnail": "/api/cases/demo/assets/证物/默认/论文_默认_256.png"
+        },
+        "table": {
+          "detail": "/api/cases/demo/assets/证物/默认/数据表_默认.png",
+          "card": "/api/cases/demo/assets/证物/默认/数据表_默认_512.png",
+          "thumbnail": "/api/cases/demo/assets/证物/默认/数据表_默认_256.png"
+        },
+        "formula": {
+          "detail": "/api/cases/demo/assets/证物/默认/公式手稿_默认.png",
+          "card": "/api/cases/demo/assets/证物/默认/公式手稿_默认_512.png",
+          "thumbnail": "/api/cases/demo/assets/证物/默认/公式手稿_默认_256.png"
+        },
+        "figure": {
+          "detail": "/api/cases/demo/assets/证物/默认/图表资料_默认.png",
+          "card": "/api/cases/demo/assets/证物/默认/图表资料_默认_512.png",
+          "thumbnail": "/api/cases/demo/assets/证物/默认/图表资料_默认_256.png"
+        }
+      }
+    }
+  }
+}

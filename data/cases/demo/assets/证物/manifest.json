@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "anchor": { "x": 0.5, "y": 0.5 },
+  "categoryMap": {
+    "claim": "paper",
+    "definition": "paper",
+    "formula": "formula",
+    "method": "file",
+    "sample": "table",
+    "result": "table",
+    "figure": "figure",
+    "table": "table",
+    "conclusion": "paper",
+    "unknown": "archive"
+  },
+  "defaults": {
+    "archive": {
+      "detail": "默认/档案袋_默认.png",
+      "card": "默认/档案袋_默认_512.png",
+      "thumbnail": "默认/档案袋_默认_256.png"
+    },
+    "file": {
+      "detail": "默认/文件夹_默认.png",
+      "card": "默认/文件夹_默认_512.png",
+      "thumbnail": "默认/文件夹_默认_256.png"
+    },
+    "paper": {
+      "detail": "默认/论文_默认.png",
+      "card": "默认/论文_默认_512.png",
+      "thumbnail": "默认/论文_默认_256.png"
+    },
+    "table": {
+      "detail": "默认/数据表_默认.png",
+      "card": "默认/数据表_默认_512.png",
+      "thumbnail": "默认/数据表_默认_256.png"
+    },
+    "formula": {
+      "detail": "默认/公式手稿_默认.png",
+      "card": "默认/公式手稿_默认_512.png",
+      "thumbnail": "默认/公式手稿_默认_256.png"
+    },
+    "figure": {
+      "detail": "默认/图表资料_默认.png",
+      "card": "默认/图表资料_默认_512.png",
+      "thumbnail": "默认/图表资料_默认_256.png"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="620" viewBox="0 0 420 620">
+  <rect width="420" height="620" fill="none"/>
+  <g>
+    <rect x="120" y="90" width="180" height="160" rx="30" fill="#ff5b6a"/>
+    <path d="M120 220 C120 120 300 120 300 220 Z" fill="#c63a4b"/>
+    <circle cx="175" cy="160" r="13" fill="#ffffff"/>
+    <circle cx="245" cy="160" r="13" fill="#ffffff"/>
+    <rect x="196" y="184" width="30" height="7" fill="#ffffff"/>
+    <rect x="100" y="240" width="220" height="340" rx="26" fill="#6d2430"/>
+    <path d="M150 250 L270 250 L250 360 L170 360 Z" fill="#ffe1e4"/>
+  </g>
+  <text x="210" y="60" text-anchor="middle" fill="#f4f0ff" font-family="sans-serif" font-size="24">PROSECUTOR</text>
+</svg>

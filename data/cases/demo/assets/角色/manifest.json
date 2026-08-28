@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "canvas": {
+    "width": 640,
+    "height": 640,
+    "format": "png",
+    "alpha": true,
+    "anchor": { "x": 0.5, "y": 1.0 }
+  },
+  "referenceScene": {
+    "width": 1672,
+    "height": 940
+  },
+  "characters": {
+    "defense": {
+      "displayName": "律师",
+      "recommendedPlacement": { "centerX": 836, "bottomY": 505, "displaySize": 430 },
+      "poses": {
+        "normal": "差分/律师/律师_常态.png",
+        "flustered": "差分/律师/律师_慌张.png",
+        "thinking": "差分/律师/律师_思考.png",
+        "objection": "差分/律师/律师_反驳.png",
+        "attack": "差分/律师/律师_进攻.png",
+        "shocked": "差分/律师/律师_震惊.png"
+      }
+    },
+    "prosecutor": {
+      "displayName": "检察官",
+      "recommendedPlacement": { "centerX": 836, "bottomY": 505, "displaySize": 430 },
+      "poses": {
+        "normal": "差分/检察官/检察官_常态.png",
+        "flustered": "差分/检察官/检察官_慌张.png",
+        "thinking": "差分/检察官/检察官_思考.png",
+        "objection": "差分/检察官/检察官_反驳.png",
+        "attack": "差分/检察官/检察官_进攻.png",
+        "shocked": "差分/检察官/检察官_震惊.png"
+      }
+    },
+    "judge": {
+      "displayName": "法官",
+      "recommendedPlacement": { "centerX": 836, "bottomY": 462, "displaySize": 370 },
+      "poses": {
+        "normal": "差分/法官/法官_常态.png",
+        "flustered": "差分/法官/法官_慌张.png",
+        "thinking": "差分/法官/法官_思考.png",
+        "objection": "差分/法官/法官_反驳.png",
+        "attack": "差分/法官/法官_进攻.png",
+        "shocked": "差分/法官/法官_震惊.png"
+      }
+    }
+  }
+}
